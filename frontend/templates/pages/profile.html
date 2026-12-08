@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Profile &amp; Goals — LuminaAI{% endblock %}
+{% block page_heading %}Student Profile &amp; Learning Preferences{% endblock %}
+
+{% block content %}
+<div class="grid-asymmetric">
+  <section class="glass-card rainbow-border">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title" style="font-size:1.2rem;">Learning Preferences &amp; Profile</h2>
+        <p class="card-subtitle">
+          Updating your educational background, goal, or daily hours dynamically adapts AI recommendations and schedules.
+        </p>
+      </div>
+    </div>
+
+    <form id="profile-form" class="stack-sm" novalidate>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input name="full_name" type="text" class="form-control" value="{{ user.full_name }}" required />
+          <span class="field-error" data-error-for="full_name"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Educational Background / Stream</label>
+          <input name="educational_background" type="text" class="form-control" value="{{ user.educational_background }}" required />
+          <span class="field-error" data-error-for="educational_background"></span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Individual Learning Goal</label>
+        <input name="learning_goal" type="text" class="form-control" value="{{ user.learning_goal }}" required />
+        <span class="field-error" data-error-for="learning_goal"></span>
+      </div>
+
+      <div class="grid-3">
+        <div class="form-group">
+          <label class="form-label">Daily Study Hours</label>
+          <input name="daily_study_hours" type="number" step="0.5" min="0.5" max="12" class="form-control" value="{{ user.daily_study_hours }}" required />
+          <span class="field-error" data-error-for="daily_study_hours"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Preferred Difficulty</label>
+          <select name="preferred_difficulty" class="form-control">
+            <option value="beginner" {% if user.preferred_difficulty == 'beginner' %}selected{% endif %}>Beginner</option>
+            <option value="intermediate" {% if user.preferred_difficulty == 'intermediate' %}selected{% endif %}>Intermediate</option>
+            <option value="advanced" {% if user.preferred_difficulty == 'advanced' %}selected{% endif %}>Advanced</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Profile Accent Color</label>
+          <input name="avatar_color" type="color" class="form-control" value="{{ user.avatar_color }}" style="height:44px;padding:0.25rem;" />
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;margin-top:0.5rem;">
+        <button id="save-profile-btn" type="submit" class="btn btn-primary">Save Preferences</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="stack-md">
+    <div class="glass-card">
+      <div class="card-header">
+        <h3 class="card-title">Account Summary</h3>
+      </div>
+      <div class="stack-sm" style="font-size:0.9rem;">
+        <div><strong>Username:</strong> <span id="summary-username">{{ user.username }}</span></div>
+        <div><strong>Email:</strong> <span id="summary-email">{{ user.email }}</span></div>
+        <div><strong>Total XP:</strong> <span id="summary-xp">{{ user.total_xp }} XP</span></div>
+        <div><strong>Current Streak:</strong> <span id="summary-streak">{{ user.streak_days }} day(s)</span></div>
+      </div>
+    </div>
+
+    <div class="glass-card">
+      <div class="card-header">
+        <h3 class="card-title">Change Password</h3>
+      </div>
+      <form id="password-form" class="stack-sm" novalidate>
+        <div class="form-group">
+          <label class="form-label">Current Password</label>
+          <input name="current_password" type="password" class="form-control" required />
+          <span class="field-error" data-error-for="current_password"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label">New Password</label>
+          <input name="new_password" type="password" class="form-control" required />
+          <span class="field-error" data-error-for="new_password"></span>
+        </div>
+        <button id="save-password-btn" type="submit" class="btn btn-secondary">Update Password</button>
+      </form>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{{ url_for('static', filename='js/pages/profile.js') }}"></script>
+{% endblock %}

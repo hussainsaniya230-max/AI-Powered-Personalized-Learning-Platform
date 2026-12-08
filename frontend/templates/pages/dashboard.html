@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — LuminaAI{% endblock %}
+{% block page_heading %}Student Dashboard{% endblock %}
+
+{% block content %}
+<div class="stack-md">
+  <!-- Hero Welcome Banner -->
+  <section class="hero-banner rainbow-border rainbow-glow">
+    <div style="max-width:720px;">
+      <span id="hero-track-badge" class="badge badge-ml" style="margin-bottom:0.55rem;">
+        {{ user.educational_background }} Track
+      </span>
+      <h2 style="font-size:1.65rem;letter-spacing:-0.02em;">
+        Welcome back, <span id="hero-student-name" class="rainbow-text">{{ user.full_name }}</span>
+      </h2>
+      <p id="hero-goal" class="card-subtitle" style="margin-top:0.35rem;">
+        Goal: {{ user.learning_goal }}
+      </p>
+    </div>
+    <div class="toolbar-group">
+      <a href="{{ url_for('pages.quizzes_page') }}" class="btn btn-primary">Take a Quiz</a>
+      <a href="{{ url_for('pages.planner_page') }}" class="btn btn-secondary">Smart Planner</a>
+      <a href="{{ url_for('pages.courses_page') }}" class="btn btn-secondary">+ Custom Course</a>
+    </div>
+  </section>
+
+  <!-- KPI Cards -->
+  <section id="dashboard-kpis" class="grid-4">
+    <div class="glass-card"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-line"></div></div>
+    <div class="glass-card"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-line"></div></div>
+    <div class="glass-card"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-line"></div></div>
+    <div class="glass-card"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-line"></div></div>
+  </section>
+
+  <!-- Charts Row -->
+  <section class="grid-2">
+    <div class="glass-card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Subject Mastery Overview</h3>
+          <p class="card-subtitle">Composite quiz &amp; topic mastery across your subjects</p>
+        </div>
+        <span id="cluster-method-badge" class="badge badge-neutral">Loading...</span>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="dash-subject-chart"></canvas>
+      </div>
+    </div>
+
+    <div class="glass-card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Quiz Velocity &amp; Forecast</h3>
+          <p id="trend-subtitle" class="card-subtitle">Chronological quiz performance</p>
+        </div>
+        <span id="trend-method-badge" class="badge badge-neutral">Loading...</span>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="dash-trend-chart"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Recommendations + Upcoming Schedule -->
+  <section class="grid-asymmetric">
+    <div class="glass-card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">AI Learning Recommendations</h3>
+          <p class="card-subtitle">Actionable focus areas ranked from your live SQLite history</p>
+        </div>
+        <a href="{{ url_for('pages.learning_paths_page') }}" class="btn btn-secondary btn-sm">
+          Explore All &amp; Paths
+        </a>
+      </div>
+      <div id="dash-recommendations" class="stack-sm"></div>
+    </div>
+
+    <div class="glass-card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Upcoming Study Plan</h3>
+          <p class="card-subtitle">Scheduled focus blocks</p>
+        </div>
+        <a href="{{ url_for('pages.planner_page') }}" class="btn btn-secondary btn-sm">Open Planner</a>
+      </div>
+      <div id="dash-upcoming-sessions" class="stack-sm"></div>
+    </div>
+  </section>
+
+  <!-- Recent Quiz Attempts & Active Path -->
+  <section class="grid-2">
+    <div class="glass-card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Recent Quiz Attempts</h3>
+          <p class="card-subtitle">Latest scored assessments</p>
+        </div>
+        <a href="{{ url_for('pages.quizzes_page') }}" class="btn btn-ghost btn-sm">View All</a>
+      </div>
+      <div id="dash-recent-attempts"></div>
+    </div>
+
+    <div class="glass-card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Active Learning Path</h3>
+          <p id="dash-path-subtitle" class="card-subtitle">Adaptive milestone progression</p>
+        </div>
+        <a href="{{ url_for('pages.learning_paths_page') }}" class="btn btn-ghost btn-sm">Manage Path</a>
+      </div>
+      <div id="dash-learning-path" class="stack-sm"></div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{{ url_for('static', filename='js/pages/dashboard.js') }}"></script>
+{% endblock %}

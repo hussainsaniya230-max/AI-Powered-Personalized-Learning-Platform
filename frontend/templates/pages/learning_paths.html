@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Learning Paths &amp; AI — LuminaAI{% endblock %}
+{% block page_heading %}Adaptive Learning Paths &amp; AI Recommendations{% endblock %}
+
+{% block content %}
+<div class="stack-md">
+  <!-- Path Generator Toolbar -->
+  <section class="glass-card rainbow-border">
+    <div class="toolbar">
+      <div>
+        <h2 class="card-title" style="font-size:1.2rem;">Personalized Adaptive Roadmap</h2>
+        <p class="card-subtitle">
+          Ranks weak topics, prerequisite order, and TF-IDF goal alignment across all or custom subjects.
+        </p>
+      </div>
+      <div class="toolbar-group">
+        <select id="path-subject-select" class="form-control" style="max-width:230px;">
+          <option value="">All Subjects (Global Roadmap)</option>
+        </select>
+        <button id="generate-path-btn" type="button" class="btn btn-primary">
+          Generate Adaptive Path
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Active Learning Paths -->
+  <section id="learning-paths-container" class="stack-md"></section>
+
+  <!-- AI Recommendations & Quiz Readiness -->
+  <section class="grid-asymmetric">
+    <div class="glass-card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">AI Recommendations Feed</h3>
+          <p class="card-subtitle">Transparently tagged: ML predictions vs rule-based thresholds</p>
+        </div>
+        <button id="refresh-recs-btn" type="button" class="btn btn-secondary btn-sm">
+          Refresh AI Insights
+        </button>
+      </div>
+      <div id="ai-recs-list" class="stack-sm"></div>
+    </div>
+
+    <div class="glass-card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Predicted Quiz Readiness</h3>
+          <p class="card-subtitle">Estimated probability of passing each quiz</p>
+        </div>
+        <span id="readiness-method-badge" class="badge badge-neutral">...</span>
+      </div>
+      <div id="readiness-list" class="stack-sm"></div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{{ url_for('static', filename='js/pages/learning_paths.js') }}"></script>
+{% endblock %}

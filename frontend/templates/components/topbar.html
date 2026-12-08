@@ -1,0 +1,65 @@
+<header class="topbar">
+  <div class="topbar-left">
+    <button
+      id="mobile-menu-btn"
+      type="button"
+      class="btn btn-secondary btn-icon mobile-menu-btn"
+      aria-label="Open menu"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+    <h1 class="page-heading">{% block page_heading %}Dashboard{% endblock %}</h1>
+  </div>
+
+  <div class="topbar-right">
+    {% if user %}
+    <div class="stat-pill hide-sm" title="Study Streak">
+      <span>&#128293;</span>
+      <span id="topbar-streak">{{ user.streak_days }}d streak</span>
+    </div>
+    <div class="stat-pill hide-sm" title="Total Experience Points">
+      <span>&#9889;</span>
+      <span id="topbar-xp">{{ user.total_xp }} XP</span>
+    </div>
+    {% endif %}
+
+    <button
+      type="button"
+      class="btn btn-secondary btn-sm theme-toggle-btn"
+      aria-label="Toggle Light/Dark Mode"
+    >
+      <svg data-theme-icon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg>
+      <span data-theme-label class="hide-sm">Light Mode</span>
+    </button>
+
+    {% if user %}
+    <div class="dropdown">
+      <button id="user-menu-btn" type="button" class="btn btn-secondary btn-sm">
+        <span
+          id="topbar-avatar"
+          style="width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:0.75rem;font-weight:800;background:{{ user.avatar_color or '#6366f1' }};"
+        >{{ user.full_name[0]|upper }}</span>
+        <span id="topbar-user-name" class="hide-sm">{{ user.full_name }}</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+      <div id="user-dropdown-menu" class="dropdown-menu">
+        <div style="padding:0.45rem 0.78rem;border-bottom:1px solid var(--border-subtle);margin-bottom:0.25rem;">
+          <div id="dropdown-user-name" style="font-weight:700;font-size:0.86rem;">{{ user.full_name }}</div>
+          <div id="dropdown-user-bg" style="font-size:0.76rem;color:var(--text-muted);">{{ user.educational_background }}</div>
+        </div>
+        <a href="{{ url_for('pages.profile_page') }}" class="dropdown-item">Profile &amp; Learning Goals</a>
+        <a href="{{ url_for('pages.courses_page') }}" class="dropdown-item">My Custom Courses</a>
+        <button type="button" data-action="logout" class="dropdown-item" style="color:var(--accent-rose);">
+          Sign Out
+        </button>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</header>

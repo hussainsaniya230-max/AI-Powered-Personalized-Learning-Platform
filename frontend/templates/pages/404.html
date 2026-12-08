@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Page Not Found — LuminaAI{% endblock %}
+
+{% block layout %}
+<div class="auth-page">
+  <div class="glass-card rainbow-border" style="max-width:480px;text-align:center;padding:2.5rem;">
+    <div class="rainbow-text" style="font-size:3.5rem;font-weight:800;line-height:1;">404</div>
+    <h2 style="margin:0.75rem 0 0.45rem;">Page Not Found</h2>
+    <p class="card-subtitle" style="margin-bottom:1.5rem;">
+      The page you requested does not exist or has been moved.
+    </p>
+    <a href="{{ url_for('pages.index') }}" class="btn btn-primary">Return to LuminaAI</a>
+  </div>
+</div>
+{% endblock %}

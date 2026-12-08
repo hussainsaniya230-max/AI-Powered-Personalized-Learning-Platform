@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Analytics &amp; Reports — LuminaAI{% endblock %}
+{% block page_heading %}Learning Analytics &amp; Performance Reports{% endblock %}
+
+{% block content %}
+<div class="stack-md">
+  <!-- Report Header -->
+  <section class="glass-card rainbow-border">
+    <div class="toolbar">
+      <div>
+        <h2 class="card-title" style="font-size:1.25rem;">Comprehensive Performance Report</h2>
+        <p id="analytics-ml-summary" class="card-subtitle">
+          Loading Scikit-learn clustering, trend regression, and readiness models...
+        </p>
+      </div>
+      <div class="toolbar-group">
+        <button id="refresh-analytics-btn" type="button" class="btn btn-secondary">Refresh Report</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Summary KPIs -->
+  <section id="analytics-kpis" class="grid-4"></section>
+
+  <!-- Charts Grid -->
+  <section class="grid-2">
+    <div class="glass-card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Score Progression &amp; ML Forecast</h3>
+          <p id="analytics-trend-desc" class="card-subtitle">LinearRegression trajectory</p>
+        </div>
+        <span id="analytics-trend-badge" class="badge badge-neutral">...</span>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="analytics-trend-chart"></canvas>
+      </div>
+    </div>
+
+    <div class="glass-card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Subject Mastery Radar</h3>
+          <p class="card-subtitle">Cross-discipline strength profile</p>
+        </div>
+        <span id="analytics-cluster-badge" class="badge badge-neutral">...</span>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="analytics-radar-chart"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-asymmetric">
+    <!-- Subject Performance Table -->
+    <div class="glass-card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Subject-Wise Performance &amp; K-Means Tiers</h3>
+          <p class="card-subtitle">Composite mastery blending quizzes and topic completion</p>
+        </div>
+      </div>
+      <div id="analytics-subject-table"></div>
+    </div>
+
+    <!-- Topic Distribution Doughnut -->
+    <div class="glass-card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Topic Mastery Distribution</h3>
+          <p class="card-subtitle">Strong vs developing vs weak topics</p>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="analytics-topic-chart"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- Strengths vs Focus Areas -->
+  <section class="grid-2">
+    <div class="glass-card">
+      <div class="card-header">
+        <h3 class="card-title" style="color:var(--accent-emerald);">Strongest Subjects &amp; Topics</h3>
+      </div>
+      <div id="analytics-strengths" class="stack-sm"></div>
+    </div>
+
+    <div class="glass-card">
+      <div class="card-header">
+        <h3 class="card-title" style="color:var(--accent-rose);">Priority Focus Areas</h3>
+      </div>
+      <div id="analytics-weaknesses" class="stack-sm"></div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{{ url_for('static', filename='js/pages/analytics.js') }}"></script>
+{% endblock %}
