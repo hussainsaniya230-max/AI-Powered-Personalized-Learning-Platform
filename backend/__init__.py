@@ -72,7 +72,7 @@ def _register_core_routes(app: Flask) -> None:
         return jsonify(
             {
                 "status": "ok",
-                "app": app.config.get("APP_NAME", "LuminaAI Learning Platform"),
+                "app": app.config.get("APP_NAME", "SkillNest — Personalized Learning Platform"),
                 "database": "connected",
             }
         ), 200

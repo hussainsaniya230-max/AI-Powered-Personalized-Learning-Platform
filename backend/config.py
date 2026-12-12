@@ -36,7 +36,7 @@ class Config:
     PERMANENT_SESSION_LIFETIME = timedelta(days=7)
 
     # Application metadata
-    APP_NAME = "LuminaAI Learning Platform"
+    APP_NAME = "SkillNest — Personalized Learning Platform"
     ITEMS_PER_PAGE = 12
 
 

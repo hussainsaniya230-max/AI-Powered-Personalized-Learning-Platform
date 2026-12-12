@@ -21,7 +21,7 @@
       success: "Success",
       error: "Action Failed",
       warning: "Notice",
-      info: "LuminaAI",
+      info: "SkillNest",
     };
 
     const toast = document.createElement("div");

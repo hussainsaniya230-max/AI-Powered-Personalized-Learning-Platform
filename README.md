@@ -1,4 +1,4 @@
-# LuminaAI — AI-Powered Personalized Learning Platform
+# SkillNest — Personalized Learning Platform
 
 A full-stack, SaaS-style personalized learning platform built with **Python Flask**, **SQLite**, **Scikit-learn**, **Chart.js**, and modern **HTML5 / CSS3 / JavaScript**. Designed for students across **any educational background** (Computer Science, Medicine, Business & Finance, Law, Engineering, Fine Arts, or Self-Study) with animated rainbow glassmorphism UI and persisted Light/Dark themes.
 
